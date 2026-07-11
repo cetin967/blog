@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bu deftere neden başladım — Defter</title>
+  <meta name="description" content="Uzun zamandır ertelediğim bir şeyi nihayet yapıyorum." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__top">
+      <h1 class="site-title"><a href="../index.html">Defter</a></h1>
+      <nav class="site-nav">
+        <a href="../index.html">Yazılar</a>
+        <a href="../hakkinda.html">Hakkında</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="post">
+    <a class="post__back" href="../index.html">← Tüm yazılar</a>
+
+    <p class="post__meta">11 Temmuz 2026 · 3 dakikalık okuma</p>
+    <h1 class="post__title">Bu deftere neden başladım</h1>
+
+    <div class="post__body">
+      <p>Uzun zamandır ertelediğim bir şeyi nihayet yapıyorum: düşüncelerimi, gördüklerimi ve öğrendiklerimi düzenli olarak yazıya dökmek. Bu sayfa tam olarak o amaç için var — kısa notlar, uzun düşünceler, arada bir de fotoğraflar.</p>
+
+      <p>Bir plan yapmadan başlamak istedim. Bazı yazılar bir paragraf olacak, bazıları çok daha uzun. Önemli olan düzenli bir şekilde bir şeyler bırakmak.</p>
+
+      <h2>Neler bulacaksınız</h2>
+      <p>Zaman zaman bir gezi notu, zaman zaman üzerinde çalıştığım bir fikir, zaman zaman da sadece o gün aklımdan geçen bir şey. Görseller ekleyeceğim yazılarda aşağıdaki gibi bir düzen kullanacağım:</p>
+
+      <figure>
+        <img src="../images/placeholder.jpg" alt="Yer tutucu görsel" />
+        <figcaption>Görsel açıklaması buraya gelir.</figcaption>
+      </figure>
+
+      <blockquote>Yazmak, düşünceyi görünür kılmanın en sade yoludur.</blockquote>
+
+      <p>Bu ilk yazı kısa olsun. Asıl mesele başlamaktı, gerisi zamanla gelecek.</p>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>© 2026 Defter</span>
+    <span><a href="mailto:sen@example.com">sen@example.com</a></span>
+  </footer>
+
+</body>
+</html>

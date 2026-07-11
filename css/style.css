@@ -1,0 +1,311 @@
+/* ============================================
+   TASARIM TOKENLARI
+   ============================================ */
+:root {
+  --paper: #f7f4ee;
+  --paper-raised: #fbf9f4;
+  --ink: #23262b;
+  --ink-soft: #5c5f66;
+  --ink-faint: #8b8e93;
+  --moss: #4b5e45;
+  --moss-deep: #37452f;
+  --clay: #b5652d;
+  --line: #dad4c6;
+  --line-strong: #c3bcaa;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --measure: 640px;
+  --gap: clamp(1.25rem, 2vw, 2rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--moss);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================
+   ÜST BİLGİ (HEADER)
+   ============================================ */
+.site-header {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 2rem;
+}
+
+.site-header__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.site-title a {
+  color: inherit;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--moss);
+  border-color: var(--moss);
+}
+
+.site-tagline {
+  margin: 0.9rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  max-width: 46ch;
+}
+
+/* ============================================
+   YAZI LİSTESİ (ANA SAYFA) — "kayıt defteri" düzeni
+   ============================================ */
+.post-index {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.5rem 6rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--gap);
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.post-row__date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  padding-top: 0.35rem;
+  position: relative;
+}
+
+.post-row__date::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 0.55rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+@media (max-width: 560px) {
+  .post-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .post-row__date::before {
+    display: none;
+  }
+}
+
+.post-row__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.post-row__title a {
+  color: var(--ink);
+  background-image: linear-gradient(var(--moss), var(--moss));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size 0.25s ease;
+}
+
+.post-row__title a:hover {
+  background-size: 100% 2px;
+}
+
+.post-row__excerpt {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.post-row__tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--clay);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+/* ============================================
+   YAZI SAYFASI (POST)
+   ============================================ */
+.post {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem 6rem;
+}
+
+.post__back {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  display: inline-block;
+  margin-bottom: 2.5rem;
+}
+
+.post__back:hover {
+  color: var(--moss);
+}
+
+.post__meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  margin-bottom: 0.75rem;
+}
+
+.post__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  margin: 0 0 2rem;
+}
+
+.post__body p {
+  margin: 0 0 1.4rem;
+}
+
+.post__body h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.post__body figure {
+  margin: 2.5rem 0;
+}
+
+.post__body img {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.post__body figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  margin-top: 0.6rem;
+}
+
+.post__body blockquote {
+  margin: 2rem 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--moss);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ============================================
+   ALT BİLGİ (FOOTER)
+   ============================================ */
+.site-footer {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  border-top: 1px solid var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.site-footer a {
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.site-footer a:hover {
+  color: var(--moss);
+  border-color: var(--moss);
+}
